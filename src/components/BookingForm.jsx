@@ -77,7 +77,7 @@ const BookingForm = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (validate()) {
-      const text = `🗓 *Nueva solicitud de cita*\n\n📅 *Día:* ${formData.day}\n🕐 *Horario:* ${formData.timeFrom} – ${formData.timeTo}\n🎯 *Actividad:* ${formData.activity}\n🎒 *Llevar:* ${formData.items.join(', ')}\n📝 *Notas:* ${formData.notes || "Sin notas adicionales"}\n\n_Enviado desde AgendarCita.app ✨_`;
+      const text = `🗓 *Nueva solicitud de cita*\n\n📅 *Día:* ${formData.day}\n🕐 *Horario:* ${formData.timeFrom} – ${formData.timeTo}\n🎯 *Actividad:* ${formData.activity}\n🎒 *Llevar:* ${formData.items.join(', ')}\n📝 *Notas:* ${formData.notes || "Sin notas adicionales"}\n\n_Enviado desde https://reservatucita-conelagus.vercel.app/ ✨_`;
       const encodedText = encodeURIComponent(text);
       const url = `https://wa.me/543416524078?text=${encodedText}`;
       window.open(url, '_blank');
