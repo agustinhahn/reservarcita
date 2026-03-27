@@ -1,0 +1,128 @@
+.stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1; /* Below the app container */
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.photos-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 100; /* Above the form */
+  pointer-events: none; /* Let clicks pass through the container... */
+  overflow: hidden;
+}
+
+.stars {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 50px 160px, rgba(255,255,255,0.7), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 90px 40px, rgba(255,255,255,0.9), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 130px 80px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.5), rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  animation: starsAnimation 4s infinite alternate;
+  opacity: 0.5;
+}
+
+@keyframes starsAnimation {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.7; }
+}
+
+.floating-photo {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%; /* Give it a funny bubble look */
+  border: 4px solid var(--accent-coral);
+  box-shadow: 0 0 30px rgba(240, 153, 123, 0.6);
+  opacity: 0.85; /* Much more visible now to be annoying */
+  pointer-events: auto; /* ...but block clicks on the actual photos! 😈 */
+  filter: grayscale(10%) sepia(30%) hue-rotate(330deg) drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: grab;
+}
+
+.floating-photo.dragging {
+  cursor: grabbing !important;
+  opacity: 1 !important;
+  transform: scale(1.15) rotate(5deg) !important;
+  z-index: 110 !important;
+  box-shadow: 0 0 60px rgba(240, 153, 123, 1) !important;
+}
+
+.floating-photo:hover:not(.dragging) {
+  opacity: 1;
+  transform: scale(1.1) rotate(10deg) !important;
+  z-index: 105;
+  box-shadow: 0 0 50px rgba(240, 153, 123, 0.8);
+}
+
+/* Different animations for each photo */
+.photo-1 {
+  top: 10%;
+  left: 10%;
+  animation-name: float1;
+  animation-duration: 12s;
+}
+.photo-2 {
+  bottom: 15%;
+  right: 10%;
+  width: 150px;
+  height: 150px;
+  animation-name: float2;
+  animation-duration: 15s;
+  animation-delay: 2s;
+}
+.photo-3 {
+  top: 20%;
+  right: 20%;
+  width: 90px;
+  height: 90px;
+  animation-name: float3;
+  animation-duration: 18s;
+  animation-delay: 5s;
+}
+.photo-4 {
+  bottom: 20%;
+  left: 15%;
+  width: 110px;
+  height: 110px;
+  animation-name: float1;
+  animation-duration: 14s;
+  animation-delay: 1s;
+}
+
+@keyframes float1 {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(30px, -40px) rotate(15deg); }
+  66% { transform: translate(-20px, 20px) rotate(-10deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes float2 {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate(-40px, -50px) rotate(-20deg) scale(1.1); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+
+@keyframes float3 {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(20px, 40px) rotate(25deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
