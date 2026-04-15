@@ -45,7 +45,7 @@ const DraggablePhoto = ({ src, index }) => {
 const BackgroundElements = () => {
   // We specify multiple photos, the user should put them in the public folder.
   // For example: /foto1.png, /foto2.png, /foto3.png
-  const photos = ['/foto1.jpeg', '/foto2.jpeg', '/foto3.jpeg', '/foto4.jpeg'];
+  const photos = ['/fotoaspi3.webp', '/fotoaspi1.webp', '/foto2.webp', '/foto4.webp'];
 
   return (
     <>

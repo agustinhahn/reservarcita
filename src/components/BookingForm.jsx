@@ -4,12 +4,12 @@ import './BookingForm.css';
 const DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
 const HOURS = Array.from({ length: 16 }, (_, i) => `${(i + 8).toString().padStart(2, '0')}:00`);
 const ACTIVITIES = [
-  "Vinito y charla", "Cena romántica con velas satanicas", "Paseo por el parque", 
-  "Cine (scream, esperame please)", "Picnic (con vino del bueno)", "Visitar un museo (te la tire y ni te copo)", "Balconear y flashear con almas", "Sorpresa (puede salir muy bien o muy mal)"
+  "vodka y charla viendo las estrellas", "Cena romántica con velas satanicas", "picnic y planetario (lo que siempre me cancelas)", 
+  "Cenita afuera", "Noche de pelis y geoguessr (haces vos el pororo)", "Visita por museums", "Escape room con agostina", "Ya fue nos vamos de vacas a colon"
 ];
 const ITEMS = [
-  "faso", "porro", "liyos y todo lo demas para armar", "pomelo", 
-  "pucho", "amarguito obrero", "Mate", "Nada (viajamos liviano)"
+  "nada si CON VOS ME SOBRA (dudo que la elijas, forra) !!!!","vodka (ves que sos una borracha", "papitas", "mates", "sanguchito", 
+  "ajedrez", "Nada (viajamos liviano)"
 ];
 
 const BookingForm = () => {
@@ -77,7 +77,7 @@ const BookingForm = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (validate()) {
-      const text = `🗓 *Nueva solicitud de cita*\n\n📅 *Día:* ${formData.day}\n🕐 *Horario:* ${formData.timeFrom} – ${formData.timeTo}\n🎯 *Actividad:* ${formData.activity}\n🎒 *Llevar:* ${formData.items.join(', ')}\n📝 *Notas:* ${formData.notes || "Sin notas adicionales"}\n\n_Enviado desde https://reservatucita-conelagus.vercel.app/ ✨_`;
+      const text = `🗓 *Nueva solicitud de cita*\n\n📅 *Día:* ${formData.day}\n🕐 *Horario:* ${formData.timeFrom} – ${formData.timeTo}\n🎯 *Actividad:* ${formData.activity}\n🎒 *Llevar:* ${formData.items.join(', ')}\n📝 *Notas:* ${formData.notes || "Sin notas adicionales"}\n\n_Creado por https://hfitsolutions.vercel.app/ ✨_`;
       const encodedText = encodeURIComponent(text);
       const url = `https://wa.me/543416524078?text=${encodedText}`;
       window.open(url, '_blank');
