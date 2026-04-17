@@ -4,11 +4,11 @@ import './BookingForm.css';
 const DAYS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
 const HOURS = Array.from({ length: 16 }, (_, i) => `${(i + 8).toString().padStart(2, '0')}:00`);
 const ACTIVITIES = [
-  "vodka y charla viendo las estrellas", "Cena romántica con velas satanicas", "picnic y planetario (lo que siempre me cancelas)", 
+  "vodka y charla viendo las estrellas", "tranqui, haceme masajitos (y si, si soy el mejor)" , "Cena romántica con velas satanicas", "picnic y planetario (lo que siempre me cancelas)", 
   "Cenita afuera", "Noche de pelis y geoguessr (haces vos el pororo)", "Visita por museums", "Escape room con agostina", "Ya fue nos vamos de vacas a colon"
 ];
 const ITEMS = [
-  "nada si CON VOS ME SOBRA (dudo que la elijas, forra) !!!!","vodka (ves que sos una borracha", "papitas", "mates", "sanguchito", 
+  "nada si CON VOS ME SOBRA (dudo que la elijas, forra) !!!!","vodka (ves que sos una borracha)", "papitas", "mates", "sanguchito", 
   "ajedrez", "Nada (viajamos liviano)"
 ];
 
@@ -87,9 +87,9 @@ const BookingForm = () => {
   return (
     <div className="glass-card">
       <div className="card-header">
-        <span className="badge">Agenda una cita</span>
-        <h1 className="title">Reserva tu momento conmigo</h1>
-        <p className="subtitle">Dado que mi agenda está completamente llena, ahora aceptamos solicitudes con 72 hs de anticipación.</p>
+        <span className="badge">Veamosnos porfa</span>
+        <h1 className="title">Agenda tu momento conmigo</h1>
+        <p className="subtitle">Probando cositas se me ocurrio hacerte este sitio para que no tengas que sumarte mas carga mental, ya tenes demasiado con el trabajo y tus estudios. Cuando necesites desestresarte y salir un rato de tu burbuja, completame las elecciones y te ayudo con eso</p>
       </div>
 
       <form onSubmit={handleSubmit} className="booking-form">
@@ -130,7 +130,7 @@ const BookingForm = () => {
               onChange={handleChange}
               className={errors.timeTo ? 'error-input' : ''}
             >
-               <option value="">00:00</option>
+               <option value="">me quedo en el hotel</option>
               {HOURS.map(h => <option key={`to-${h}`} value={h}>{h}</option>)}
             </select>
             {errors.timeTo && <span className="error-text">{errors.timeTo}</span>}
